@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-12T06:00:02.108730+00:00",
+  "timestamp": "2026-11-22T05:26:53.840669+00:00",
   "repo": "lisad/draft-ietf-jsonschema-json-schema",
   "labels": [
     {
@@ -586,6 +586,22 @@
           "updatedAt": "2026-11-10T21:08:18Z"
         }
       ]
+    },
+    {
+      "number": 81,
+      "id": "I_kwDOR8mbas8AAAABhJYmTA",
+      "title": "Dialect identification (from IETF HTTP APIs working group)",
+      "url": "https://github.com/lisad/draft-ietf-jsonschema-json-schema/issues/81",
+      "state": "OPEN",
+      "author": "handrews",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "See:\n* ietf-wg-httpapi/mediatypes#20\n\nI'm opting not to copy stuff from that issue because much of it is quite old and is probably better looked at as background context than a current proposal.  I admittedly have not even read through my own long comment there.\n\nMy own view at this point is that `$schema` and meta-schema URIs have ended up doing several things (some also involving `$vocabulary`).  Some of this gets lumped under \"version selection\", but it's a bit more complicated:\n\n## Choosing the processing model\n\nDifferent drafts of JSON Schema have significantly different processing behaviors, including how to handle `$ref`-adjacent keywords, whether to collect/produce/otherwise do stuff with annotations, how to \"think\" about resources vs documents, and probably other things I'm forgetting.\n\nIn more recent drafts, this was intended to be conveyed by the core vocabulary (which contained `$id`, `$anchor`, `$ref`, `$dynmicAnchor`, `$dynamicRef`, `$defs`, `$comment`, `$schema`, and `$vocabulary`), loosening the ties between the processing model and the exact set of supported keywords.\n\nWe hope that the processing model is pretty solidly nailed down by the RFC, so going forward dialects wouldn't have anything to do with this.  But there is still the question of _how to indicate RFC usage vs draft usage_.\n\nSome of our discussions have treated the RFC as essentially a final draft, but could we do something else?\n\n## Keyword semantics via `$vocabulary` vs syntax via the rest of the meta-schema\n\nThe dialect is represented by a meta-schema which selects known keyword semantics via `$vocabulary` and applies syntactical constraints through normal JSON Schema usage.  Typically, the meta-schema is written in a standard dialect (for a given draft), which causes the meta-schema chain to terminate because standard dialect meta-schemas put their own URI in `$schema`.  In theory, you could have a longer meta-schema chain, but I don't think I've ever seen one.  See also #67 for issues around meta-schema changes and `$vocabulary`.\n\nThe idea behind splitting semantics and syntax was to allow a dialect to constrain the keywords further.  For example, at one point we thought code generation could be solved by using a dialect that _syntactically_ forbade difficult keywords like `not` without having to change the standard vocabularies.  This idea was not really developed further.\n\nA more common (if rarely see in practice) use case is a \"strict\" meta-schema that forbids unknown properties.  I had expected this to become common given how frequently it is requested but it seems to never be used.  But that is how you require strict syntax in an interoperable way (compared to the non-interoperable implementation-specific configurations that are out there).\n\n### Indicating extension keywords\n\nThis is also supposed to handle adding extension keywords, as is done by OpenAPI.",
+      "createdAt": "2026-11-20T20:49:08Z",
+      "updatedAt": "2026-11-20T20:49:08Z",
+      "closedAt": null,
+      "comments": []
     }
   ],
   "pulls": [
