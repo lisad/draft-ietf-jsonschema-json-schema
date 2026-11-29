@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-22T05:26:53.840669+00:00",
+  "timestamp": "2026-11-29T05:56:25.780761+00:00",
   "repo": "lisad/draft-ietf-jsonschema-json-schema",
   "labels": [
     {
@@ -602,6 +602,30 @@
       "updatedAt": "2026-11-20T20:49:08Z",
       "closedAt": null,
       "comments": []
+    },
+    {
+      "number": 82,
+      "id": "I_kwDOR8mbas8AAAABjKeRFQ",
+      "title": "Is there one case we should allow validators to IGNORE format?",
+      "url": "https://github.com/lisad/draft-ietf-jsonschema-json-schema/issues/82",
+      "state": "OPEN",
+      "author": "lisad",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "\nI know the meta-schema normally declares vocabularies, but can the author of a schema document override $vocabulary ? \ne.g.. to add https://json-schema.org/draft/2020-12/vocab/format-assertion in addition to  https://json-schema.org/draft/2020-12/vocab/format-annotation \n\nIs there a way that we could advise a Schema author who wanted 2020-12 behavior while otherwise upgrading to the IETF version to declare ONLY format-annotation explicitly, or do they have to write a custom meta schema? (Can they write a meta schema that includes the standard meta schema but overrides format-annotation with 2020-12?)",
+      "createdAt": "2026-11-27T21:30:40Z",
+      "updatedAt": "2026-11-27T23:36:12Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "handrews",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Right now they have to write custom meta-schema (or rather, they would if we switch the standard one to use format-assertion).  Currently there is no way to include and override, see #67 for discussion of making this possible.  The need to re-state `$vocabulary` is one of the biggest UX problems regarding extensibility.",
+          "createdAt": "2026-11-27T23:36:11Z",
+          "updatedAt": "2026-11-27T23:36:11Z"
+        }
+      ]
     }
   ],
   "pulls": [
