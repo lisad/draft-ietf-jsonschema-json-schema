@@ -16,7 +16,7 @@ import sys
 from abnf import ParseError
 from abnf.grammars import rfc3986, rfc3987
 
-base_dir = os.path.dirname(os.path.abspath(__file__))
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cases_path = os.path.join(base_dir, "examples", "uri-formats.csv")
 
 rules = {

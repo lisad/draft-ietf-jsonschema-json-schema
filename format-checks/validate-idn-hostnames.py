@@ -19,7 +19,7 @@ import sys
 
 import idna
 
-base_dir = os.path.dirname(os.path.abspath(__file__))
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cases_path = os.path.join(base_dir, "examples", "idn-hostname-formats.csv")
 
 ldh_label = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")

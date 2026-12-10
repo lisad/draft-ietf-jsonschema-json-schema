@@ -31,4 +31,14 @@ build HTML output:
 ## For implementors
 
 The examples in this specification's tests may be useful for implementors, especially the lists
-of valid and invalid URIs, email addresses and IDN hostnames.
+of valid and invalid URIs, email addresses, and dates, times and durations and IDN hostnames.
+
+E.g. To test the date, time and duration cases against the jsonschema library:
+
+% python3.11 format-checks/validate-date-time-formats.py
+
+To run the date-time, IDN hostname and URI cases through a real 2020-12 schema
+validation (the jsonschema library with format assertion on), and see where the
+library disagrees with the spec:
+
+% python3.11 format-checks/validate-formats-jsonschema.py
