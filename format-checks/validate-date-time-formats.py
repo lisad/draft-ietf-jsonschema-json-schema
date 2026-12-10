@@ -7,9 +7,10 @@ attribute ("yes" or "no"), and a comment.  The checks are the 2020-12
 format checkers in the jsonschema library, which need the library's
 "format-nongpl" extra installed.
 
-A case marked "skip" is one where the library does not do what RFC 3339
-requires; the comment gives the correct result.  Skipped cases are
-reported but not tested.
+The CSV records what the spec requires, so a failure can mean the library
+disagrees with RFC 3339 rather than that the CSV is wrong.  Several cases
+(leap seconds, year zero, some duration forms) are known to fail with the
+jsonschema imported below.
 """
 
 import csv
@@ -18,7 +19,7 @@ import sys
 
 from jsonschema import Draft202012Validator
 
-base_dir = os.path.dirname(os.path.abspath(__file__))
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cases_path = os.path.join(base_dir, "examples", "date-time-formats.csv")
 
 checker = Draft202012Validator.FORMAT_CHECKER
@@ -28,19 +29,14 @@ with open(cases_path, newline="", encoding="utf-8") as f:
     cases = list(csv.DictReader(f))
 
 errors = []
-skipped = []
 
 for case in cases:
     value = case["value"]
     fmt = case["format"]
     expected = case["valid"]
 
-    if expected == "skip":
-        print(f" SKIP  {fmt:9} {value!r} -- {case['comment']}")
-        skipped.append(value)
-
-    elif expected not in ("yes", "no"):
-        print(f" ERROR {value!r}: valid must be 'yes', 'no' or 'skip'")
+    if expected not in ("yes", "no"):
+        print(f" ERROR {value!r}: valid must be 'yes' or 'no', got {expected!r}")
         errors.append(value)
 
     else:
@@ -52,9 +48,8 @@ for case in cases:
                   f" -- {case['comment']}")
             errors.append(value)
 
-tested = len(cases) - len(skipped)
 if errors:
-    print(f"\n{len(errors)} of {tested} case(s) failed ({len(skipped)} skipped).")
+    print(f"\n{len(errors)} of {len(cases)} case(s) failed.")
     sys.exit(1)
 else:
-    print(f"\nAll {tested} cases pass ({len(skipped)} skipped).")
+    print(f"\nAll {len(cases)} cases pass.")
