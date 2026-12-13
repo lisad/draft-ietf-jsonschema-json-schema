@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-29T05:56:25.780761+00:00",
+  "timestamp": "2026-12-13T11:57:20.666181+00:00",
   "repo": "lisad/draft-ietf-jsonschema-json-schema",
   "labels": [
     {
@@ -419,7 +419,7 @@
       "labels": [],
       "body": "Juan Cruz reports this is a real interoperability problem. One developer will setup a JSON Schema that works for them, but another developer uses the JSON Schema and finds that the regex doesn't even parse (or worse, has different results).\n\nAs a practical matter, somebody writing a JSON Schema validator in a given language would have to use a library that supports ECMA for regex.  ",
       "createdAt": "2026-07-07T18:35:33Z",
-      "updatedAt": "2026-08-18T14:44:09Z",
+      "updatedAt": "2026-12-10T22:39:58Z",
       "closedAt": null,
       "comments": [
         {
@@ -449,6 +449,13 @@
           "body": "I brought this to the mailing list: https://mailarchive.ietf.org/arch/msg/json/l-rmqkaOVnURYOouLrn13w64tm4/",
           "createdAt": "2026-08-18T14:44:09Z",
           "updatedAt": "2026-08-18T14:44:09Z"
+        },
+        {
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "body": "The mailing list response included a couple more replies and no disagreements so we can proceed",
+          "createdAt": "2026-12-10T22:39:57Z",
+          "updatedAt": "2026-12-10T22:39:57Z"
         }
       ]
     },
@@ -615,7 +622,7 @@
       "labels": [],
       "body": "\nI know the meta-schema normally declares vocabularies, but can the author of a schema document override $vocabulary ? \ne.g.. to add https://json-schema.org/draft/2020-12/vocab/format-assertion in addition to  https://json-schema.org/draft/2020-12/vocab/format-annotation \n\nIs there a way that we could advise a Schema author who wanted 2020-12 behavior while otherwise upgrading to the IETF version to declare ONLY format-annotation explicitly, or do they have to write a custom meta schema? (Can they write a meta schema that includes the standard meta schema but overrides format-annotation with 2020-12?)",
       "createdAt": "2026-11-27T21:30:40Z",
-      "updatedAt": "2026-11-27T23:36:12Z",
+      "updatedAt": "2026-12-11T22:07:14Z",
       "closedAt": null,
       "comments": [
         {
@@ -624,6 +631,20 @@
           "body": "Right now they have to write custom meta-schema (or rather, they would if we switch the standard one to use format-assertion).  Currently there is no way to include and override, see #67 for discussion of making this possible.  The need to re-state `$vocabulary` is one of the biggest UX problems regarding extensibility.",
           "createdAt": "2026-11-27T23:36:11Z",
           "updatedAt": "2026-11-27T23:36:11Z"
+        },
+        {
+          "author": "jdesrosiers",
+          "authorAssociation": "NONE",
+          "body": "This is exactly the problem I have with the current vocabulary system. I'd like to replace it at some point with something more like what you describe where a user can enable additional keywords in a given schema without having to define a custom meta-schema. It might turn out that both approaches have value, but we'll have to see where things go.\n\nMy suggestion is that the vocabulary system is not ready for standardization. In the community spec, we chose to move it into a separate proposal spec where it can be iterated on a more and other approaches can be explored. Once we're sure we have something stable, it can adopted into the spec.",
+          "createdAt": "2026-12-11T21:19:03Z",
+          "updatedAt": "2026-12-11T21:19:03Z"
+        },
+        {
+          "author": "handrews",
+          "authorAssociation": "COLLABORATOR",
+          "body": " Hi Jason,\r\nI agree that the current system is burdensome, and I'm open to changing it or supporting proposals to change it.\r\nWhat are the use cases for using a keyword without adding it to a metaschema?\u00a0 Is there evidence that people would want to have custom keywords that are not syntactically validated?\u00a0 Have any of those other approaches been explored, particularly around the interaction with metaschemas?\u00a0 I don't think the burden is on you (Jason) to have an alternative proposal in order to justify changes, I'm just curious as to whether any have been discussed.\r\nFor those who do not know, Jason and folks he's working with are more likely to have recent community feedback on this point than I am, as my focus in recent years has been on OpenAPI.\u00a0 I don't have much data to offer here, myself (again, outside of OpenAPI's extension keyword usage, which is different because with OpenAPI there's an institution already publishing a metaschema, so the \"burden\" was already accounted-for.).\r\nFrom the OpenAPI perspective, the mechanism is less important than the functionality.\u00a0 A breaking change in the mechanism would not be a problem as long as the extension capability is available in an interoperable way.\u00a0 I don't think there are many others truly depending on the vocabulary system exactly as it is specified in 2020-12.\r\nSeparately, the format-assertion vs format-annotation vocabularies were the latest in a long iine of efforts to wrestle with format's non-interoperable (in practice) behavior.\u00a0 It was one way that author intent could override local user configuration (e.g. people forgetting to opt-in to format validation).\u00a0 I'm not sure keyword extension mechanisms, whatever form they take, are the right solution.\r\nthanks,-henry\r\n\r\n    On Friday, December 11, 2026 at 01:19:27 PM PST, Jason Desrosiers ***@***.***> wrote:  \r\n \r\n jdesrosiers left a comment (lisad/draft-ietf-jsonschema-json-schema#82)\r\nThis is exactly the problem I have with the current vocabulary system. I'd like to replace it at some point with something more like what you describe where a user can enable additional keywords in a given schema without having to define a custom meta-schema. It might turn out that both approaches have value, but we'll have to see where things go.\r\n\r\nMy suggestion is that the vocabulary system is not ready for standardization. In the community spec, we chose to move it into a separate proposal spec where it can be iterated on a more and other approaches can be explored. Once we're sure we have something stable, it can adopted into the spec.\r\n\r\n\u2014\r\nReply to this email directly, view it on GitHub or unsubscribe.\r\nYou are receiving this email because you commented on the thread.\r\n\r\nTriage notifications on the go with GitHub Mobile for iOS or Android.\r\n\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0  ",
+          "createdAt": "2026-12-11T22:07:14Z",
+          "updatedAt": "2026-12-11T22:07:14Z"
         }
       ]
     }
@@ -4622,6 +4643,32 @@
       "mergeCommit": {
         "oid": "133b58d495ca2d71fdb57b767af9b9d5ec4be473"
       },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 83,
+      "id": "PR_kwDOR8mbas8AAAABV5zykQ",
+      "title": "Idn examples",
+      "url": "https://github.com/lisad/draft-ietf-jsonschema-json-schema/pull/83",
+      "state": "OPEN",
+      "author": "lisad",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "While building IDN examples, I also realized that the existing format tests did not technically build a JSON Schema and validate the results with a schema - they were more directly checking each example with a library.  This adds another test script that checks all of the examples formally with a JSON Schema with format validation turned on.\n\nAlso with this change, the results from different approaches in this repository now differ.  The email regex returns one set of results for email address validaty, and the formal JSON Schema check returns another set of results.  So instead of tests being pass or \"skip\", all examples in CSV files show what the result should be.  This should make it easier for other folks to write their own scripts or test their own implementations against these files, but it also means that the python test results don't pass.  That's not a spec problem (probably) so these were taken out of CI/CD.",
+      "createdAt": "2026-12-10T23:10:17Z",
+      "updatedAt": "2026-12-10T23:13:54Z",
+      "baseRepository": "lisad/draft-ietf-jsonschema-json-schema",
+      "baseRefName": "main",
+      "baseRefOid": "133b58d495ca2d71fdb57b767af9b9d5ec4be473",
+      "headRepository": "lisad/draft-ietf-jsonschema-json-schema",
+      "headRefName": "idn-examples",
+      "headRefOid": "4a96eac479c67070e5de66bb898eb8216fb875bb",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
       "comments": [],
       "reviews": []
     }
