@@ -2784,7 +2784,7 @@ dynamic parent, rather than examining the local lexically enclosing parent.
 The concept of dynamic scope should be considered an advanced feature
 and used with caution when defining extension keywords.
 
-## Keyword output relevance {#relevance}
+## Keyword and schema output relevance {#relevance}
 
 In addition to accepting or rejecting the instance as the validation result,
 each keyword evaluation can produce output in the form of an annotation
@@ -2793,27 +2793,30 @@ used to implement keyword dependencies.
 
 Whether this produced output appears in actual streamed or finalized output,
 and whether dependency information is usable by a depending keyword,
-is determined by the producing keyword evaluation's relevance, and in
-the case of output, the output configuration.
+is affected by the producing keyword evaluation's relevance.
 
-Relevance is a function of a keyword's validation result as it compares
-to the validation results of its parent evaluations:
+Relevance is determined by whether the evaluation's acceptance outcome matches
+the acceptance of all of its parent evaluations.  This means that the root
+evaluation is always relevant regardless of its acceptance result, as there
+are no parent evaluations to contradict it.
 
-* All keyword evaluations are initially considered to be relevant
-* A schema object evaluation that rejects the input MUST cause all
-  keyword sub-evaluations that accepted the input to become irrelevant
-* A keyword that accepts the input MUST cause all keyword sub-evaluations
-  that rejected the input to become irrelevant
-* A schema object that accepts the input MUST NOT impact relevance
-* A keyword object that rejects the input has no necessary effect on
-  relevance, but will cause its parent schema evaluation to reject,
-  triggering the appropriate relevancy transitions
-* Once a keyword evaluation becomes irrelevant, it MUST NOT ever
-  subsequently be deemed relevant.
+The rules for relevance transitions are:
+
+* Each evaluation (keyword or schema) is initially relevant.
+* When an evaluation completes, all sub-evaluations with an acceptance status
+  opposite of the current evaluation become irrelevant.
+* Once irrelevant, an evauation never subsequently becomes relevant.
+
+It is sufficent to handle relevance transitions based on keyword acceptance
+(which makes all of the keyword evaluation's rejecting sub-evaluations
+irrelevant) and schema rejections (which make all of the schema evaluation's
+accepting sub-evaluations irrelevant).  This is because any keyword rejection
+causes the containing schema to reject, and accepting schema evaluations
+by definition only contain accepting keyword evaluations.
 
 Annotations and errors MUST only be included in output if the output
-configuration includes them; note that only "verbose" ({{verbose}})
-output formats include irrelevant output.
+configuration, which depends on multiple factors including relevance,
+includes them.
 
 Dependency information MUST only be used from evaluations considered
 to be relevant at the time of the depending keyword's evaluation,
