@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-13T11:57:20.666181+00:00",
+  "timestamp": "2026-12-20T03:53:16.867446+00:00",
   "repo": "lisad/draft-ietf-jsonschema-json-schema",
   "labels": [
     {
@@ -4651,24 +4651,26 @@
       "id": "PR_kwDOR8mbas8AAAABV5zykQ",
       "title": "Idn examples",
       "url": "https://github.com/lisad/draft-ietf-jsonschema-json-schema/pull/83",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "lisad",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "While building IDN examples, I also realized that the existing format tests did not technically build a JSON Schema and validate the results with a schema - they were more directly checking each example with a library.  This adds another test script that checks all of the examples formally with a JSON Schema with format validation turned on.\n\nAlso with this change, the results from different approaches in this repository now differ.  The email regex returns one set of results for email address validaty, and the formal JSON Schema check returns another set of results.  So instead of tests being pass or \"skip\", all examples in CSV files show what the result should be.  This should make it easier for other folks to write their own scripts or test their own implementations against these files, but it also means that the python test results don't pass.  That's not a spec problem (probably) so these were taken out of CI/CD.",
       "createdAt": "2026-12-10T23:10:17Z",
-      "updatedAt": "2026-12-10T23:13:54Z",
+      "updatedAt": "2026-12-17T05:11:01Z",
       "baseRepository": "lisad/draft-ietf-jsonschema-json-schema",
       "baseRefName": "main",
       "baseRefOid": "133b58d495ca2d71fdb57b767af9b9d5ec4be473",
       "headRepository": "lisad/draft-ietf-jsonschema-json-schema",
       "headRefName": "idn-examples",
       "headRefOid": "4a96eac479c67070e5de66bb898eb8216fb875bb",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-17T05:11:00Z",
+      "mergedAt": "2026-12-17T05:11:00Z",
+      "mergedBy": "lisad",
+      "mergeCommit": {
+        "oid": "f3c31f5c169779a44d69897e61dad06292b4c0e5"
+      },
       "comments": [],
       "reviews": []
     }
