@@ -3726,10 +3726,10 @@ Table of Contents
 13.  Output Formatting
 
    JSON Schema is defined to be platform-independent.  As such, to
-   increase compatibility across platforms, implementations SHOULD
-   conform to a standard validation output format.  This section
-   describes the minimum requirements that consumers will need to
-   properly interpret validation results.
+   increase compatibility across platforms, implementations MUST conform
+   to a standard validation output format.  This section describes the
+   minimum requirements that consumers will need to properly interpret
+   validation results.
 
 13.1.  Format
 
