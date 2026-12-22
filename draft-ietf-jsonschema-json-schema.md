@@ -258,6 +258,14 @@ and constrain JSON values.  Used in validation, the schema defines the valid
 set, or all possible inputs that validate successfully.
 A JSON Schema is also a JSON value and may also be an instance of some meta-schema.
 
+**Output**
+
+A boolean acceptance value and, depending on output configuration,
+a data structure reporting errors for rejected input or annotations for
+accepted input.  Both errors and annotations use the same set of fields
+for expressing how they relate to the input, the schema, and
+the validation process.
+
 **Schema Resource**
 
 A JSON *Schema resource* is a schema uniquely identified by a URI, in
