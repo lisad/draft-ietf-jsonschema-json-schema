@@ -3052,7 +3052,7 @@ default to using the current location if a default is desirable.
 # Output Formatting {#output}
 
 JSON Schema is defined to be platform-independent.  As such, to increase compatibility
-across platforms, implementations SHOULD conform to a standard validation output
+across platforms, implementations MUST conform to a standard validation output
 format.  This section describes the minimum requirements that consumers will need to
 properly interpret validation results.
 
