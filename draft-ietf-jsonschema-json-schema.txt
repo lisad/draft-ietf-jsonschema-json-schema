@@ -5,9 +5,9 @@
 Network Working Group                                  L. Dusseault, Ed.
 Internet-Draft                                  Data Transfer Initiative
 Intended status: Standards Track                               A. Wright
-Expires: 20 June 2027                                                   
+Expires: 25 June 2027                                                   
                                                               H. Andrews
-                                                        17 December 2026
+                                                        22 December 2026
 
 
                               JSON Schema
@@ -46,7 +46,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 20 June 2027.
+   This Internet-Draft will expire on 25 June 2027.
 
 Copyright Notice
 
@@ -1447,6 +1447,15 @@ Table of Contents
    Omitting this keyword has the same assertion behavior as an empty
    array.
 
+   {
+     "prefixItems": [
+       { "type": "string", "format": "date-time" },
+       { "type": "string" },
+       { "type": "string" }
+     ],
+     "items": false
+   }
+
 5.3.2.  "items"
 
    The value of "items" MUST be a valid JSON Schema.
@@ -1458,9 +1467,8 @@ Table of Contents
    Omitting this keyword has the same assertion behavior as the empty
    schema.
 
-   Examples of items can be found in other examples in this
-   specification.  One of the clearest is in Section 13.4, where the
-   items keyword requires the input to be a list of points objects.
+   Examples of items appear in the examples for prefixItems and
+   contains, immediately above and below this section.
 
 5.3.3.  "contains"
 
@@ -1559,7 +1567,8 @@ Table of Contents
 
    One of the most frequent examples of using "additionalProperties" is
    to give it a value of false to forbid all unspecified properties.
-   See Section 13.4 for an example of this.
+   See the "X" and "Y" point coordinate example in Appendix D for an
+   example of this.
 
    In the example above for Section 5.4.1, the "phone_numbers" field can
    have any internal properties with names such as "home", "office" or

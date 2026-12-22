@@ -1054,7 +1054,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Dusseault, et al.</td>
-<td class="center">Expires 20 June 2027</td>
+<td class="center">Expires 25 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1067,12 +1067,12 @@ svg {
 <dd class="internet-draft">draft-ietf-jsonschema-json-schema-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-17" class="published">17 December 2026</time>
+<time datetime="2026-12-22" class="published">22 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-20">20 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-25">25 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1128,7 +1128,7 @@ Source for this draft can be found at
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 20 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 25 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -3219,6 +3219,18 @@ than this keyword's value, this keyword only validates items in the input
 up to the size of the keyword value.<a href="#section-5.3.1-2" class="pilcrow">¶</a></p>
 <p id="section-5.3.1-3">Omitting this keyword has the same assertion behavior as
 an empty array.<a href="#section-5.3.1-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-5.3.1-4">
+<pre>
+{
+  "prefixItems": [
+    { "type": "string", "format": "date-time" },
+    { "type": "string" },
+    { "type": "string" }
+  ],
+  "items": false
+}
+</pre><a href="#section-5.3.1-4" class="pilcrow">¶</a>
+</div>
 </section>
 </div>
 <div id="items">
@@ -3232,9 +3244,8 @@ at an index not covered by the adjacent prefixItems
 (or every item, if prefixItems is absent).<a href="#section-5.3.2-2" class="pilcrow">¶</a></p>
 <p id="section-5.3.2-3">Omitting this keyword has the same assertion behavior as
 the empty schema.<a href="#section-5.3.2-3" class="pilcrow">¶</a></p>
-<p id="section-5.3.2-4">Examples of <code>items</code> can be found in other examples in this specification.
-One of the clearest is in <a href="#output-structure" class="auto internal xref">Section 13.4</a>, where the <code>items</code> keyword
-requires the input to be a list of points objects.<a href="#section-5.3.2-4" class="pilcrow">¶</a></p>
+<p id="section-5.3.2-4">Examples of <code>items</code> appear in the examples for <code>prefixItems</code> and
+<code>contains</code>, immediately above and below this section.<a href="#section-5.3.2-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="contains">
@@ -3347,7 +3358,8 @@ all such properties.<a href="#section-5.4.2-3" class="pilcrow">¶</a></p>
 an empty schema.<a href="#section-5.4.2-4" class="pilcrow">¶</a></p>
 <p id="section-5.4.2-5">One of the most frequent examples of using "additionalProperties" is to
 give it a value of <code>false</code> to forbid all unspecified properties.
-See <a href="#output-structure" class="auto internal xref">Section 13.4</a> for an example of this.<a href="#section-5.4.2-5" class="pilcrow">¶</a></p>
+See the "X" and "Y" point coordinate example in <a href="#impl-deps" class="auto internal xref">Appendix D</a>
+for an example of this.<a href="#section-5.4.2-5" class="pilcrow">¶</a></p>
 <p id="section-5.4.2-6">In the example above for <a href="#properties" class="auto internal xref">Section 5.4.1</a>, the "phone_numbers" field
 can have any internal properties with names such as "home", "office" or
 "cell", but the value for any property inside "phone_numbers" is
