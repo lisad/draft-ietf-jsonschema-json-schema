@@ -1093,6 +1093,10 @@ up to the size of the keyword value.
 Omitting this keyword has the same assertion behavior as
 an empty array.
 
+~~~~~~~~~~
+{::include ./examples/prefixItems.json}
+~~~~~~~~~~
+
 ### "items"
 
 The value of "items" MUST be a valid JSON Schema.
@@ -1104,9 +1108,8 @@ at an index not covered by the adjacent prefixItems
 Omitting this keyword has the same assertion behavior as
 the empty schema.
 
-Examples of `items` can be found in other examples in this specification.
-One of the clearest is in {{output-structure}}, where the `items` keyword
-requires the input to be a list of points objects.
+Examples of `items` appear in the examples for `prefixItems` and
+`contains`, immediately above and below this section.
 
 ### "contains"
 
@@ -1176,7 +1179,8 @@ an empty schema.
 
 One of the most frequent examples of using "additionalProperties" is to
 give it a value of `false` to forbid all unspecified properties.
-See {{output-structure}} for an example of this.
+See the "X" and "Y" point coordinate example in {{impl-deps}}
+for an example of this.
 
 In the example above for {{properties}}, the "phone_numbers" field
 can have any internal properties with names such as "home", "office" or
