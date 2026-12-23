@@ -148,8 +148,10 @@ the chapter on {{meta-schemas}} and {{vocabularies-appendix}}.
 ## Functionality
 
 A JSON Schema implementation takes input in the form of a JSON-compatible data
-structure and performs validation and, if the input is accepted as a valid
-instance, returns a standard annotation output.
+structure, performs validation, and returns a result indicating whether
+validation accepted or rejected the input.  Depending on user configuration,
+errors for rejected input or annotations for an accepted instance may also be
+returned in a standardized format.
 
 ### Validation
 
@@ -162,6 +164,7 @@ The smallest set is the empty set.
 
 A _validator_ (also known as an _acceptor_) is a process that tests if a particular input is described by the schema, by evaluating it against the requirements.
 An accepted input is called an _instance_ of the schema, and a rejected input is called a _violation_ of the schema.
+Validation errors are returned using the same output format as annotations.
 
 ### Annotation
 
@@ -172,12 +175,14 @@ instance. Annotations typically document the meaning of properties, declare
 relationships between data, or denote hyperlinks.  Several forms of output are
 defined, and the annotation process can be disabled as a performance or
 resource consumption optimization.
-A basic annotation exampe can be seen at {{title-example}}.
+A basic annotation example can be seen at {{title-example}}.
 
-Output annotations might only be "as true as" the input, and useful only for select inputs. For example, annotations may only meaningfully describe inputs with a particular "profile" link relation, or in some particular context. In any event, annotations never describe violations (rejected inputs).
-
-As noted in {{val-ann}}, annotation production and output can be highly
-configurable to support performance trade-offs and/or streaming output.
+Output annotations are only correct for accepted inputs.  Annotation keywords
+define their own semantics, but JSON Schema does not mandate how applications
+make use of those semantics.  The presence of an annotation in the output
+does not guarantee its relevance in all contexts.  For example, an
+annotation from the "description" keyword may be relevant as help text
+in a UI, but not have any use when processing the annotated value.
 
 ### Internet media types
 
