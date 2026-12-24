@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-22T05:46:12.981481+00:00",
+  "timestamp": "2026-12-24T05:06:05.276756+00:00",
   "repo": "lisad/draft-ietf-jsonschema-json-schema",
   "labels": [
     {
@@ -4679,26 +4679,42 @@
       "id": "PR_kwDOR8mbas8AAAABY5J6uA",
       "title": "Make output formats a MUST",
       "url": "https://github.com/lisad/draft-ietf-jsonschema-json-schema/pull/84",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "handrews",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "This is the first of several small preliminary PRs, all of which are arranged to avoid merge conflicts.",
       "createdAt": "2026-12-22T02:11:39Z",
-      "updatedAt": "2026-12-22T02:11:39Z",
+      "updatedAt": "2026-12-22T21:48:00Z",
       "baseRepository": "lisad/draft-ietf-jsonschema-json-schema",
       "baseRefName": "main",
       "baseRefOid": "f3c31f5c169779a44d69897e61dad06292b4c0e5",
       "headRepository": "handrews/draft-ietf-jsonschema-json-schema",
       "headRefName": "must-out",
       "headRefOid": "771ad1f859ed280efc7ae39bc421ec25551f9011",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-22T21:48:00Z",
+      "mergedAt": "2026-12-22T21:48:00Z",
+      "mergedBy": "handrews",
+      "mergeCommit": {
+        "oid": "8cee4e4495f4644e18485f45665101cabd1c4063"
+      },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOR8mbas8AAAABgShQdw",
+          "commit": {
+            "abbreviatedOid": "771ad1f"
+          },
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-22T14:26:46Z",
+          "updatedAt": "2026-12-22T14:26:46Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 85,
@@ -4712,7 +4728,7 @@
       "labels": [],
       "body": "While I don't want to overwhelm the terminology section with output-related definitions, I think one definition is good to have.  This introduces the distinction between the boolean acceptance output and the optional larger data structures.  Previously, output formats were structured so that they all looked the same as an object, with \"Flag\" output containing only a boolean.\n\nI feel like separating the simple boolean and the complex value makes it easier to define all of this, and I am skeptical that there are use cases for processing unknown output formats that would benefit from a standardized entry point.  It's easier to let a boolean be just that, a list be a list with no wrapper, and a tree take its natural form (which will still have a similar root node, because that's what all the wrapper and flag formats were trying to match).\n\nThis seems to fit after the basics of input, instance, and schema, and before more complex concepts such as schema resource, but I do not feel strongly about the exact position.",
       "createdAt": "2026-12-22T02:15:34Z",
-      "updatedAt": "2026-12-22T02:15:34Z",
+      "updatedAt": "2026-12-22T14:26:20Z",
       "baseRepository": "lisad/draft-ietf-jsonschema-json-schema",
       "baseRefName": "main",
       "baseRefOid": "f3c31f5c169779a44d69897e61dad06292b4c0e5",
@@ -4724,33 +4740,63 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOR8mbas8AAAABgSg0-Q",
+          "commit": {
+            "abbreviatedOid": "bd4c88d"
+          },
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-22T14:26:20Z",
+          "updatedAt": "2026-12-22T14:26:20Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 86,
       "id": "PR_kwDOR8mbas8AAAABY5OUWw",
       "title": "Remove non-output use of output example.",
       "url": "https://github.com/lisad/draft-ietf-jsonschema-json-schema/pull/86",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "handrews",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "I'm about to remove all of the old output sections.  We might revamp that output example and use it later, but for now I want things to build nicely and still have plausible example content.\n\nThis also puts a prefixItems example in the prefixItems section, and it and the contains example (immediately to either side of items) are sufficient to demonstrate items.\n\nFor additionalProperties, the point example in the \"Implementing keywor dependencies\" section suffices, and other keywords point to that section for examples, so I did the same thing.",
       "createdAt": "2026-12-22T02:16:49Z",
-      "updatedAt": "2026-12-22T02:16:49Z",
+      "updatedAt": "2026-12-22T21:47:45Z",
       "baseRepository": "lisad/draft-ietf-jsonschema-json-schema",
       "baseRefName": "main",
       "baseRefOid": "f3c31f5c169779a44d69897e61dad06292b4c0e5",
       "headRepository": "handrews/draft-ietf-jsonschema-json-schema",
       "headRefName": "no-out-examples",
       "headRefOid": "e4a444e170136b46c614798947471172ea82ddd3",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-22T21:47:44Z",
+      "mergedAt": "2026-12-22T21:47:44Z",
+      "mergedBy": "handrews",
+      "mergeCommit": {
+        "oid": "b25df7ac07981b58408d15a73d68d89da27b64bb"
+      },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOR8mbas8AAAABgSfypQ",
+          "commit": {
+            "abbreviatedOid": "e4a444e"
+          },
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-22T14:25:21Z",
+          "updatedAt": "2026-12-22T14:25:21Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 87,
@@ -4764,7 +4810,7 @@
       "labels": [],
       "body": "Note the role of output in the \"Functionality\" section.\n\nUse a more concrete example of different contexts to help readers understand why an annotation might only be useful sometimes, even if it is correct (because the input was accepted as an instance) in all contexts.  I'm not sure I added the best example, I'm happy to substitute a better one.\n\n@awwright, I think you last worked on this wording so I'd like to get your approval and make sure I did not inadvertently change something important.",
       "createdAt": "2026-12-22T02:23:00Z",
-      "updatedAt": "2026-12-22T02:23:00Z",
+      "updatedAt": "2026-12-22T14:23:46Z",
       "baseRepository": "lisad/draft-ietf-jsonschema-json-schema",
       "baseRefName": "main",
       "baseRefOid": "f3c31f5c169779a44d69897e61dad06292b4c0e5",
@@ -4776,7 +4822,21 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOR8mbas8AAAABgSeLMw",
+          "commit": {
+            "abbreviatedOid": "5fb14ae"
+          },
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-22T14:23:46Z",
+          "updatedAt": "2026-12-22T14:23:46Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 88,
@@ -4790,7 +4850,7 @@
       "labels": [],
       "body": "Relevance was only properly defined for keyword evaluations, but for output it matters at the schema evaluation scope.  This is fine because schema evaluation relevance already implicitly existed.\n\nThis simplifies how the rules for relevance are described since they apply to both kinds of evaluations, and connects schema relevance to output (which is not otherwise fully defined yet).  The \"It is sufficient\" note essentially says what the prior rules said, but I think the new way of describing it is more clear.  The rules are simpler, and the \"It is sufficient\" demonstrates the consequences of the rules more concretely.  I think.  I'm so deep in this it's a bit hard for me to tell what is easier for others to read, so please do comment!",
       "createdAt": "2026-12-22T02:28:34Z",
-      "updatedAt": "2026-12-22T02:28:34Z",
+      "updatedAt": "2026-12-22T14:21:54Z",
       "baseRepository": "lisad/draft-ietf-jsonschema-json-schema",
       "baseRefName": "main",
       "baseRefOid": "f3c31f5c169779a44d69897e61dad06292b4c0e5",
@@ -4802,7 +4862,21 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOR8mbas8AAAABgScMOw",
+          "commit": {
+            "abbreviatedOid": "b56e257"
+          },
+          "author": "lisad",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-22T14:21:54Z",
+          "updatedAt": "2026-12-22T14:21:54Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
